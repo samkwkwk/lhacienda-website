@@ -1,0 +1,298 @@
+{
+  "_help": "All French text. Blocks with \"show\": false stay hidden on the site until the owner confirms the facts and sets \"show\": true. See README.md.",
+  "lang": "fr",
+  "dir": "ltr",
+  "name": "Ferme Équestre L’Hacienda",
+  "short": "L’Hacienda",
+  "place": "Beni Tamou, Blida",
+  "placeFull": "Beni Tamou, wilaya de Blida, Algérie",
+  "about": "Ferme équestre et espace dédié aux familles à Beni Tamou, Blida.",
+
+  "nav": {
+    "home": "Accueil",
+    "horses": "Chevaux & équitation",
+    "activities": "Activités en famille",
+    "events": "Événements & groupes",
+    "gallery": "Galerie",
+    "contact": "Infos & contact"
+  },
+
+  "ui": {
+    "skip": "Aller au contenu",
+    "menu": "Menu",
+    "close": "Fermer",
+    "book": "Réserver",
+    "call": "Appeler",
+    "whatsapp": "WhatsApp",
+    "directions": "Itinéraire",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyPhone": "Copier le numéro",
+    "copyCoords": "Copier les coordonnées GPS",
+    "search": "Rechercher",
+    "searchLabel": "Rechercher sur le site",
+    "searchPlaceholder": "Prix, horaires, chevaux…",
+    "searchEmpty": "Aucun résultat. Essayez « prix » ou « horaires ».",
+    "themeDark": "Passer en mode sombre",
+    "themeLight": "Passer en mode clair",
+    "top": "Revenir en haut",
+    "contactQuick": "Nous contacter",
+    "langSwitch": "Langue",
+    "open": "Ouvert, ferme à {t}",
+    "closed": "Fermé, ouvre à {t}",
+    "closedDay": "Fermé, ouvre {d} à {t}",
+    "closedLong": "Fermé pour le moment",
+    "tomorrow": "demain",
+    "today": "Aujourd’hui",
+    "closedAllDay": "Fermé",
+    "hoursNote": "Horaires à confirmer par téléphone.",
+    "days": { "sat": "Samedi", "sun": "Dimanche", "mon": "Lundi", "tue": "Mardi", "wed": "Mercredi", "thu": "Jeudi", "fri": "Vendredi" },
+    "dayWord": { "sat": "samedi", "sun": "dimanche", "mon": "lundi", "tue": "mardi", "wed": "mercredi", "thu": "jeudi", "fri": "vendredi" },
+    "and": "et",
+    "cookie": "Ce site garde seulement votre langue et votre thème sur votre appareil. La carte Google se charge quand vous la demandez.",
+    "cookieOk": "D’accord",
+    "cookieMore": "En savoir plus",
+    "privacy": "Confidentialité",
+    "photoSoon": "Photo à venir",
+    "priceNote": "Prix communiqués par la ferme. Pour le détail (par personne, durée), appelez-nous.",
+    "entryNote": "Le prix d’entrée s’affiche à part des activités.",
+    "seeAll": "Voir tout",
+    "footerHours": "Horaires",
+    "footerContact": "Contact",
+    "footerPages": "Pages",
+    "rights": "Ferme Équestre L’Hacienda",
+    "mapButton": "Afficher la carte",
+    "mapNote": "La carte vient de Google Maps et se charge seulement après votre clic.",
+    "mapTitle": "Carte de L’Hacienda à Beni Tamou",
+    "loading": "Chargement"
+  },
+
+  "price": {
+    "title": "Tarifs",
+    "item": "Prestation",
+    "amount": "Prix"
+  },
+
+  "pages": {
+    "home": {
+      "title": "L’Hacienda Blida | Ferme équestre familiale à Beni Tamou",
+      "description": "Chevaux, vélo, barbecue et plein air en famille à Beni Tamou, Blida. Entrée 1000 DA. Appelez ou écrivez sur WhatsApp pour réserver.",
+      "heroTitle": "Respirez, on est à la ferme.",
+      "heroSub": "Chevaux et moments en famille à Beni Tamou, Blida.",
+      "heroPrimary": "Réserver sur WhatsApp",
+      "heroSecondary": "Voir les activités",
+      "whatsappHello": "Bonjour L’Hacienda, je voudrais venir à la ferme.",
+      "welcomeTitle": "Une ferme pour les familles",
+      "welcome": [
+        "À Beni Tamou, L’Hacienda réunit les familles autour des chevaux et du plein air.",
+        "Venez passer un moment ensemble, loin du bruit de la ville."
+      ],
+      "welcomeList": [
+        "Des chevaux à approcher et à monter",
+        "Du vélo et de l’espace en plein air",
+        "Des coins repos et un barbecue sur place"
+      ],
+      "pricesTitle": "Ce que vous pouvez faire, et à quel prix",
+      "pricesIntro": "L’entrée et les activités ont chacune leur prix.",
+      "entryLabel": "Entrée à la ferme",
+      "dayTitle": "Une journée à la ferme",
+      "day": [
+        { "title": "Arriver", "text": "Suivez l’itinéraire jusqu’à Beni Tamou et entrez à L’Hacienda." },
+        { "title": "Voir les chevaux", "text": "Approchez les chevaux et faites un tour, à 200 DA l’activité." },
+        { "title": "Bouger", "text": "Prenez un vélo et profitez de l’espace, à 200 DA l’activité." },
+        { "title": "Se poser", "text": "Coins repos, tables en bois et en métal, barbecue à 800 DA." }
+      ],
+      "galleryTitle": "La ferme en images",
+      "eventsTitle": "Un groupe, une fête, une sortie ?",
+      "eventsText": "La ferme reçoit visiteurs et événements. Dites-nous la date et le nombre de personnes, on vous répond.",
+      "eventsButton": "Demander une date",
+      "socialTitle": "Suivez la ferme",
+      "socialText": "Photos et nouvelles de la ferme sur Instagram et Facebook.",
+      "socialStats": { "show": false, "_CONFIRM": "[CONFIRM] Add rating or follower counts only after checking the current figures.", "text": "" },
+      "visitTitle": "Venir à L’Hacienda",
+      "finalTitle": "On vous attend à Beni Tamou",
+      "finalText": "Appelez ou écrivez sur WhatsApp, on vous répond."
+    },
+
+    "horses": {
+      "title": "Chevaux & équitation | L’Hacienda Blida",
+      "description": "Activités à cheval à 200 DA à la ferme L’Hacienda, Beni Tamou, Blida. Questions pour un premier tour : appelez-nous.",
+      "h1": "Chevaux & équitation",
+      "intro": "L’Hacienda est d’abord une ferme équestre. Les chevaux vivent ici, et les visiteurs peuvent les approcher et monter.",
+      "activityTitle": "Activités à cheval",
+      "activityText": "Un tour à cheval sur le domaine. Appelez pour l’âge minimum et la durée.",
+      "meetTitle": "Nos chevaux",
+      "horsesList": {
+        "show": false,
+        "_CONFIRM": "[CONFIRM] For each horse: name, breed, temperament, photo key.",
+        "items": [
+          { "name": "", "breed": "", "temperament": "", "photo": "" }
+        ]
+      },
+      "offers": {
+        "show": false,
+        "_CONFIRM": "[CONFIRM] Rides, pony rides, lessons: ages, duration, level, days, price per session.",
+        "items": [
+          { "title": "", "age": "", "duration": "", "level": "", "price": "" }
+        ]
+      },
+      "safety": {
+        "show": false,
+        "_CONFIRM": "[CONFIRM] What to wear, supervision, age and weight limits.",
+        "title": "Sécurité",
+        "items": []
+      },
+      "faqTitle": "Premier tour à cheval",
+      "faq": [
+        { "q": "Mon enfant n’est jamais monté. Il peut essayer ?", "a": "Appelez-nous avant de venir : on vous dira ce qui convient à son âge." },
+        { "q": "Mon enfant a un peu peur des chevaux. Que faire ?", "a": "Commencez par regarder et approcher les chevaux. Vous décidez ensuite sur place, sans obligation." },
+        { "q": "Combien coûte une activité à cheval ?", "a": "200 DA l’activité, en plus de l’entrée à 1000 DA. Pour la durée exacte, appelez-nous." },
+        { "q": "Faut-il réserver ?", "a": "Le plus simple est d’écrire sur WhatsApp ou d’appeler avant de venir." }
+      ]
+    },
+
+    "activities": {
+      "title": "Activités en famille et tarifs | L’Hacienda Blida",
+      "description": "Chevaux 200 DA, vélo 200 DA, barbecue 800 DA, entrée 1000 DA. Activités en plein air pour les familles à Beni Tamou, Blida.",
+      "h1": "Activités en famille",
+      "intro": "Chevaux, vélo, barbecue et coins repos. Voici ce que vous pouvez faire à la ferme.",
+      "filtersLabel": "Filtrer les activités",
+      "filterAll": "Tout",
+      "filters": { "children": "Enfants", "adults": "Adultes", "sport": "Sport", "relax": "Détente" },
+      "items": [
+        { "id": "horse", "title": "Chevaux", "text": "Approchez les chevaux de la ferme et faites un tour à cheval.", "photo": "ride", "priceId": "horse", "tags": ["sport"], "details": { "show": false, "_CONFIRM": "[CONFIRM] Ages, duration, days", "ages": "", "duration": "", "hours": "" } },
+        { "id": "bike", "title": "Vélo", "text": "Des vélos pour bouger en plein air sur le domaine.", "photo": "bikes", "priceId": "bike", "tags": ["sport"], "details": { "show": false, "_CONFIRM": "[CONFIRM] Ages, bike sizes, duration, days", "ages": "", "duration": "", "hours": "" } },
+        { "id": "barbecue", "title": "Barbecue", "text": "Un barbecue sur place pour manger ensemble dehors.", "photo": "barbecue", "priceId": "barbecue", "tags": ["relax"], "details": { "show": false, "_CONFIRM": "[CONFIRM] What is included, per person or per table", "ages": "", "duration": "", "hours": "" } },
+        { "id": "rest", "title": "Coins repos", "text": "Mobilier rustique en bois et en métal pour souffler entre deux activités.", "photo": "rest", "priceId": "", "tags": ["relax"], "details": { "show": false, "ages": "", "duration": "", "hours": "" } }
+      ],
+      "_more_CONFIRM": "[CONFIRM] Add other activities only once confirmed: football, tennis, basketball, pony rides, play area, swimming pool, café. Copy an item above.",
+      "detailAges": "Âges",
+      "detailDuration": "Durée",
+      "detailHours": "Horaires",
+      "priceLabel": "Prix",
+      "included": "Accès libre",
+      "pricesTitle": "Tarifs"
+    },
+
+    "events": {
+      "title": "Événements & groupes | L’Hacienda Blida",
+      "description": "Demandez une date pour un groupe ou un événement à la ferme L’Hacienda, Beni Tamou. Réponse par WhatsApp ou téléphone.",
+      "h1": "Événements & groupes",
+      "intro": "La ferme dispose d’un espace pour recevoir visiteurs et événements. Envoyez votre demande, on vous répond pour fixer la date.",
+      "types": {
+        "show": false,
+        "_CONFIRM": "[CONFIRM] Birthdays, school trips, company days, private events: show a card for each confirmed type.",
+        "items": [
+          { "title": "", "text": "" }
+        ]
+      },
+      "formTitle": "Demande de date",
+      "formIntro": "Le formulaire prépare un message WhatsApp. Rien n’est envoyé avant que vous le validiez.",
+      "pending": "La date est confirmée seulement après la réponse de la ferme.",
+      "fields": {
+        "name": "Votre nom",
+        "phone": "Votre téléphone",
+        "phoneHint": "Exemple : 0560 00 00 00",
+        "type": "Type de visite",
+        "typeOptions": ["Visite en groupe", "Événement", "Autre"],
+        "date": "Date souhaitée",
+        "adults": "Nombre d’adultes",
+        "children": "Nombre d’enfants",
+        "message": "Message (facultatif)",
+        "required": "obligatoire"
+      },
+      "errors": {
+        "name": "Écrivez votre nom.",
+        "phone": "Écrivez un numéro de téléphone valide, avec au moins 9 chiffres.",
+        "date": "Choisissez une date à partir d’aujourd’hui.",
+        "adults": "Indiquez un nombre d’adultes entre 1 et 500.",
+        "children": "Indiquez un nombre d’enfants entre 0 et 500.",
+        "summary": "Le formulaire contient des erreurs. Corrigez les champs indiqués."
+      },
+      "submit": "Préparer le message WhatsApp",
+      "reset": "Effacer",
+      "resetConfirmTitle": "Effacer le formulaire ?",
+      "resetConfirmText": "Tout ce que vous avez écrit sera supprimé.",
+      "resetConfirmYes": "Effacer",
+      "cancel": "Annuler",
+      "confirmTitle": "Envoyer cette demande ?",
+      "confirmText": "WhatsApp va s’ouvrir avec ce message. Vous pourrez encore le modifier avant l’envoi.",
+      "confirmYes": "Ouvrir WhatsApp",
+      "confirmEdit": "Modifier",
+      "success": "WhatsApp s’est ouvert avec votre message. Pensez à appuyer sur Envoyer. La date sera confirmée quand la ferme vous répondra.",
+      "orCall": "Vous préférez parler ? Appelez le",
+      "msgIntro": "Bonjour L’Hacienda, je voudrais demander une date.",
+      "msgName": "Nom",
+      "msgPhone": "Téléphone",
+      "msgType": "Type",
+      "msgDate": "Date souhaitée",
+      "msgAdults": "Adultes",
+      "msgChildren": "Enfants",
+      "msgMessage": "Message",
+      "msgEnd": "Merci de me confirmer la disponibilité."
+    },
+
+    "gallery": {
+      "title": "Galerie photos | L’Hacienda Blida",
+      "description": "Photos de la ferme L’Hacienda à Beni Tamou : chevaux, familles, domaine et événements.",
+      "h1": "Galerie",
+      "intro": "Les chevaux, les familles et le domaine, en photos.",
+      "filtersLabel": "Filtrer les photos",
+      "filterAll": "Toutes",
+      "filters": { "horses": "Chevaux", "families": "Familles", "grounds": "Domaine", "events": "Événements" },
+      "open": "Agrandir la photo",
+      "prev": "Photo précédente",
+      "next": "Photo suivante",
+      "counter": "{i} sur {n}"
+    },
+
+    "contact": {
+      "title": "Horaires, accès et contact | L’Hacienda Blida",
+      "description": "Horaires, itinéraire, téléphone et WhatsApp de la ferme L’Hacienda à Beni Tamou, Blida. +213 560 02 32 67.",
+      "h1": "Infos & contact",
+      "intro": "Horaires, itinéraire et contacts pour venir à la ferme.",
+      "hoursTitle": "Horaires de la semaine",
+      "findTitle": "Venir à la ferme",
+      "address": "Beni Tamou, wilaya de Blida",
+      "gps": "GPS",
+      "access": {
+        "show": false,
+        "_CONFIRM": "[CONFIRM] Parking, accessible entrance and parking, access notes.",
+        "title": "Accès et parking",
+        "items": []
+      },
+      "contactTitle": "Nous joindre",
+      "faqTitle": "Questions fréquentes",
+      "faq": [
+        { "show": true, "q": "Combien coûte l’entrée ?", "a": "L’entrée coûte 1000 DA. Les activités se paient à part : chevaux 200 DA, vélo 200 DA, barbecue 800 DA." },
+        { "show": true, "q": "Comment réserver ?", "a": "Écrivez sur WhatsApp ou appelez le +213 560 02 32 67. Pour un groupe, utilisez la page Événements & groupes." },
+        { "show": true, "q": "Peut-on manger sur place ?", "a": "Un barbecue est proposé à 800 DA. Pour savoir ce qu’il comprend, appelez-nous." },
+        { "show": true, "q": "Et s’il pleut ?", "a": "Les activités se font en plein air. En cas de doute, appelez avant de venir." },
+        { "show": true, "q": "La ferme convient-elle aux enfants ?", "a": "L’Hacienda est un espace dédié aux familles. Pour l’âge minimum de chaque activité, appelez-nous." },
+        { "show": false, "_CONFIRM": "[CONFIRM] Payment methods", "q": "Comment payer ?", "a": "" },
+        { "show": false, "_CONFIRM": "[CONFIRM] Pets and outside food", "q": "Peut-on venir avec son chien ou apporter à manger ?", "a": "" }
+      ]
+    },
+
+    "privacy": {
+      "title": "Confidentialité | L’Hacienda Blida",
+      "description": "Ce que le site de L’Hacienda garde sur votre appareil, et ce qu’il ne garde pas.",
+      "h1": "Confidentialité",
+      "body": [
+        "Ce site ne crée pas de compte et n’utilise pas de cookies publicitaires ni de statistiques.",
+        "Il garde trois réglages sur votre appareil : la langue choisie, le thème clair ou sombre, et le fait que vous avez fermé le bandeau d’information. Vous pouvez les effacer en vidant les données du site dans votre navigateur.",
+        "La carte vient de Google Maps. Elle se charge seulement si vous appuyez sur « Afficher la carte ». Google applique alors ses propres règles.",
+        "Le formulaire de demande n’envoie rien à ce site. Il ouvre WhatsApp avec votre message, que vous envoyez vous-même.",
+        "Le site est hébergé par GitHub Pages, qui peut enregistrer l’adresse IP des visiteurs pour la sécurité du service.",
+        "Les photos d’enfants sont publiées seulement avec l’accord des parents. Pour faire retirer une photo, appelez le +213 560 02 32 67."
+      ]
+    },
+
+    "notFound": {
+      "title": "Page introuvable | L’Hacienda Blida",
+      "h1": "Ce chemin ne mène nulle part",
+      "text": "La page que vous cherchez n’existe pas ou a changé d’adresse.",
+      "back": "Retour à l’accueil"
+    }
+  }
+}

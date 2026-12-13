@@ -1,0 +1,67 @@
+{
+  "_help": "Facts shared by the French and Arabic sites: phone, map, prices, hours. See README.md, section 'Edit the site'.",
+
+  "siteUrl": "https://samkwkwk.github.io/lhacienda-website",
+  "basePath": "/lhacienda-website",
+
+  "phoneDisplay": "+213 560 02 32 67",
+  "phoneDial": "+213560023267",
+  "whatsapp": "213560023267",
+  "_whatsapp_CONFIRM": "[CONFIRM] Check that WhatsApp works on this number.",
+  "lat": 36.5242634,
+  "lng": 2.826825,
+  "facebook": "https://www.facebook.com/Ferme.Hacienda.Blida/",
+  "instagram": "https://www.instagram.com/ferme_lhacienda_blida/",
+
+  "currency": { "fr": "DA", "ar": "دج" },
+  "prices": [
+    { "id": "entry",    "amount": 1000, "fr": "Entrée",            "ar": "الدخول" },
+    { "id": "horse",    "amount": 200,  "fr": "Activités à cheval", "ar": "نشاطات الخيل" },
+    { "id": "bike",     "amount": 200,  "fr": "Activités à vélo",   "ar": "نشاطات الدراجات" },
+    { "id": "barbecue", "amount": 800,  "fr": "Barbecue",           "ar": "الشواء" }
+  ],
+  "_prices_CONFIRM": [
+    "[CONFIRM] Is entry per person? Is there a child price or free age?",
+    "[CONFIRM] Are horse and bike prices per ride, and how long is a ride?",
+    "[CONFIRM] What does the barbecue price include, and is it per person, per group or per table?",
+    "[CONFIRM] Are any activities included in the entry price?"
+  ],
+
+  "_hours_help": "Days: sat sun mon tue wed thu fri. Each day is a list of [open, close]. Use 24:00 for midnight. An empty list [] means closed all day.",
+  "hoursConfirmed": false,
+  "_hoursConfirmed_help": "[CONFIRM] Hours come from a directory listing. Set to true once the owner checks them: this removes the 'to confirm' note on the site.",
+  "hours": {
+    "sat": [["08:00", "23:00"]],
+    "sun": [["10:00", "23:00"]],
+    "mon": [["10:00", "23:00"]],
+    "tue": [["10:00", "23:00"]],
+    "wed": [["10:00", "23:00"]],
+    "thu": [["10:00", "23:00"]],
+    "fri": [["08:00", "12:30"], ["14:30", "24:00"]]
+  },
+
+  "_special_help": "Holidays: add { \"date\": \"2027-01-01\", \"hours\": [] } for a closed day, or with hours for a different day. Ramadan: set start and end dates (inclusive) and the hours used every day in that period.",
+  "specialDays": [],
+  "ramadan": {
+    "start": null,
+    "end": null,
+    "hours": [["20:30", "24:00"]],
+    "_example": "\"start\": \"2027-02-08\", \"end\": \"2027-03-09\"  (the hours above are only an example, change them)"
+  },
+
+  "_photos_help": "Put the photo file in static/photos/ (WebP, about 1600px wide) and write its name in src, for example \"src\": \"hero.webp\". Leave src empty to keep the labelled block. width/height are the real pixel size of the file.",
+  "photos": {
+    "hero":       { "src": "", "width": 1600, "height": 1067, "category": "horses",   "fr": "Un cheval de la ferme, en lumière de fin d’après-midi", "ar": "حصان من المزرعة في ضوء آخر النهار", "shotFr": "Cheval de la ferme (photo principale)", "shotAr": "حصان من المزرعة (الصورة الرئيسية)" },
+    "entrance":   { "src": "", "width": 1200, "height": 1500, "category": "grounds",  "fr": "L’entrée et l’enseigne de L’Hacienda", "ar": "مدخل مزرعة لاسيندا ولافتتها", "shotFr": "Entrée et enseigne", "shotAr": "المدخل واللافتة" },
+    "horseClose": { "src": "", "width": 1200, "height": 1500, "category": "horses",   "fr": "Un cheval vu de près", "ar": "حصان عن قرب", "shotFr": "Cheval en gros plan", "shotAr": "حصان عن قرب" },
+    "ride":       { "src": "", "width": 1600, "height": 1067, "category": "horses",   "fr": "Une balade à cheval encadrée", "ar": "جولة على الحصان بمرافقة", "shotFr": "Balade encadrée", "shotAr": "جولة بمرافقة" },
+    "families":   { "src": "", "width": 1600, "height": 1067, "category": "families", "fr": "Des familles à table en plein air", "ar": "عائلات حول الطاولات في الهواء الطلق", "shotFr": "Familles à table", "shotAr": "عائلات حول الطاولات" },
+    "bikes":      { "src": "", "width": 1600, "height": 1067, "category": "families", "fr": "Les vélos de la ferme", "ar": "دراجات المزرعة", "shotFr": "Vélos", "shotAr": "الدراجات" },
+    "barbecue":   { "src": "", "width": 1600, "height": 1067, "category": "families", "fr": "Le coin barbecue", "ar": "ركن الشواء", "shotFr": "Coin barbecue", "shotAr": "ركن الشواء" },
+    "grounds":    { "src": "", "width": 1600, "height": 1067, "category": "grounds",  "fr": "Vue large de la ferme", "ar": "منظر واسع للمزرعة", "shotFr": "Vue large du domaine", "shotAr": "منظر واسع للمزرعة" },
+    "rest":       { "src": "", "width": 1200, "height": 1500, "category": "grounds",  "fr": "Coin repos avec mobilier en bois et métal", "ar": "ركن راحة بأثاث من الخشب والحديد", "shotFr": "Coin repos, mobilier bois et métal", "shotAr": "ركن الراحة والأثاث الخشبي" },
+    "evening":    { "src": "", "width": 1600, "height": 1067, "category": "events",   "fr": "La ferme éclairée le soir", "ar": "المزرعة مضاءة في المساء", "shotFr": "La ferme le soir", "shotAr": "المزرعة في المساء" },
+    "event":      { "src": "", "width": 1600, "height": 1067, "category": "events",   "fr": "Un groupe reçu à la ferme", "ar": "مجموعة في ضيافة المزرعة", "shotFr": "Groupe ou événement", "shotAr": "مجموعة أو مناسبة" },
+    "staff":      { "src": "", "width": 1200, "height": 1500, "category": "horses",   "fr": "L’équipe prend soin des chevaux", "ar": "الفريق يعتني بالخيول", "shotFr": "L’équipe au travail", "shotAr": "الفريق أثناء العمل" }
+  }
+}

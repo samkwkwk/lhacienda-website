@@ -1,0 +1,17 @@
+/* Print: hours, prices and contacts on plain paper. */
+@page { margin: 16mm; }
+html, body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+.site-header, .mobile-menu, .action-bar, .float-contact, .to-top, .progress, .cookie, .toast, .skip,
+.map, .btn-row, .chips, .icon-btn, .wave, .hero-media, .hero-shade, .mosaic, .gallery, .lightbox, dialog, .stitch, form, .social-grid { display: none !important; }
+* { box-shadow: none !important; animation: none !important; transition: none !important; }
+.js [data-reveal] { opacity: 1 !important; transform: none !important; }
+.hero, .page-head, .band, .site-footer, .entry-card, .tint { background: none !important; color: #000 !important; min-height: 0 !important; padding: 8mm 0 !important; }
+.hero h1, .page-head h1, .band h2, .band p, .page-head .lead, .hero-sub, .entry-card * , .site-footer *, .footer-h { color: #000 !important; }
+.section { padding: 6mm 0 !important; break-inside: avoid; }
+.wrap { width: 100% !important; }
+.photo.ph, .arch, .act-media, .act-row-media { display: none !important; }
+a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+a[href^="tel"]::after { content: ""; }
+.faq details { display: block; } .faq details > * { display: block !important; }
+.hours tr.is-today { background: #eee !important; }
+h1 { font-size: 24pt; } h2 { font-size: 16pt; } body { font-size: 11pt; }
