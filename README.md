@@ -110,3 +110,8 @@ npm run build   # writes dist/
 `static/` is copied as is. The GitHub Action in `.github/workflows/deploy.yml` builds and
 publishes to GitHub Pages. With a custom domain, change `siteUrl` and set `basePath` to `""`
 in `content/site.json`.
+
+### 3D horse page (`/fr/cheval-3d/`)
+- Model: `static/assets/models/horse.glb`, the CC0 "Rigged Horse" (see `HORSE-LICENSE.md`), retextured and compressed with gltf-transform (meshopt).
+- Code: `src/horse3d/main.js`. After editing it, run `npm install` once, then `npm run horse` to rebuild `static/assets/horse3d.js`.
+- Background: `static/photos/blur-wide.webp` (computers) and `blur-tall.webp` (phones) are pre-blurred copies of the farm photos.

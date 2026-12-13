@@ -449,19 +449,18 @@
       "back": "Retour à l’accueil"
     },
     "horse3d": {
-      "title": "Le cheval de L’Hacienda | Prototype 3D",
+      "title": "L’Hacienda en 3D | Ferme équestre à Beni Tamou",
       "description": "Faites tourner le cheval de L’Hacienda et touchez-le pour découvrir la ferme à Beni Tamou, Blida.",
-      "h1": "Le cheval de L’Hacienda",
-      "hint": "Glissez pour le faire tourner. Touchez-le pour découvrir la ferme.",
-      "tap": "Découvrir la ferme",
+      "h1": "Ferme Équestre L’Hacienda",
+      "hint": "Glissez pour faire tourner le cheval. Touchez-le pour voir la ferme.",
+      "tap": "Voir la ferme",
       "loading": "Le cheval arrive…",
       "revealTitle": "Ferme Équestre L’Hacienda",
       "revealText": "Chevaux et moments en famille à Beni Tamou, Blida.",
-      "sharp": "Voir la photo nette",
       "back": "Revenir au cheval",
-      "site": "Voir le site",
       "noGl": "Cet appareil ne peut pas afficher le cheval en 3D. Voici la ferme.",
-      "alt": "Les tables et abris de L’Hacienda au coucher du soleil"
+      "alt": "Les abris en bois et les tables de L’Hacienda",
+      "scroll": "Découvrir la suite"
     }
   }
 }

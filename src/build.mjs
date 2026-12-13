@@ -304,25 +304,31 @@ ${sec(ctx, 'faq', P.faqTitle, `<div class="wrap narrow"><h2>${esc(P.faqTitle)}</
 
   horse3d(ctx) {
     const { L, P, lang } = ctx;
-    const ph = site.photos.rest;
-    return `<section class="h3d">
-  <canvas id="stage" data-model="${BASE}/assets/models/horse.glb" aria-label="${esc(P.h1)}"></canvas>
-  <div class="h3d-top wrap"><h1>${esc(P.h1)}</h1><p class="hint">${esc(P.hint)}</p></div>
+    // the home page's sections follow the hero; keep them out of the search index twice
+    const n = searchIndex.length;
+    const rest = render.home({ ...ctx, P: L.pages.home }).replace(/<section class="hero"[\s\S]*?<\/section>/, '');
+    searchIndex.length = n;
+    return `<section class="h3d" aria-labelledby="h3d-title">
+  <div class="h3d-bg" aria-hidden="true"></div>
+  <div class="h3d-photo" role="img" aria-label="${esc(P.alt)}"></div>
+  <div class="h3d-shade" aria-hidden="true"></div>
+  <canvas id="stage" data-model="${BASE}/assets/models/horse.glb" aria-label="${esc(P.hint)}"></canvas>
+  <div class="h3d-top wrap"><h1 id="h3d-title">${esc(P.h1)}</h1><p class="hint">${esc(P.hint)}</p></div>
   <div class="h3d-loading" aria-live="polite">${icon('horseshoe', 'spin')}<span>${esc(P.loading)}</span></div>
-  <button type="button" class="btn btn-gold h3d-tap" id="tap-horse">${icon('horseshoe')}<span>${esc(P.tap)}</span></button>
-  <div class="h3d-photo" style="background-image:url('${BASE}/photos/${esc(ph.src)}')" role="img" aria-label="${esc(P.alt)}"></div>
+  <div class="h3d-actions"><button type="button" class="btn btn-gold" id="tap-horse">${icon('horseshoe')}<span>${esc(P.tap)}</span></button><a class="h3d-scroll" href="#bienvenue">${esc(P.scroll)}${icon('chevron-down')}</a></div>
   <div class="h3d-reveal" id="reveal" hidden>
-    <div class="h3d-card">
+    <div class="h3d-card" role="group" aria-labelledby="h3d-card-title">
       <p class="h3d-nogl">${esc(P.noGl)}</p>
-      <h2 tabindex="-1">${esc(P.revealTitle)}</h2>
+      <h2 id="h3d-card-title" tabindex="-1">${esc(P.revealTitle)}</h2>
       <p>${esc(P.revealText)}</p>
       <p class="addr">${icon('map-pin')}<span>${esc(L.placeFull)}</span></p>
       ${badge(L)}
       <div class="btn-row">${btn(dirLink, L.ui.directions, { kind: 'gold', ic: 'navigation', ext: true })}${btn(waLink(L.pages.home.whatsappHello), L.ui.whatsapp, { kind: 'ghost', ic: 'message', ext: true })}</div>
-      <div class="btn-row h3d-row2"><button type="button" class="btn btn-quiet-dark" id="sharp" aria-pressed="false">${esc(P.sharp)}</button><button type="button" class="btn btn-quiet-dark" id="back">${icon('arrow', 'flip-back')}<span>${esc(P.back)}</span></button><a class="btn btn-quiet-dark" href="${path(lang, 'home')}">${esc(P.site)}</a></div>
+      <div class="btn-row h3d-row2"><button type="button" class="btn btn-quiet-dark" id="back">${icon('arrow', 'flip-back')}<span>${esc(P.back)}</span></button><a class="btn btn-quiet-dark" href="#bienvenue">${esc(P.scroll)}</a></div>
     </div>
   </div>
-</section>`;
+</section>
+${rest}`;
   },
 
   privacy(ctx) {
