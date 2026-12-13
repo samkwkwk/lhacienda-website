@@ -218,9 +218,10 @@ body.menu-open .site-header .brand-sub { color: rgba(255, 255, 255, .7); }
 
 /* ---------- quick facts ---------- */
 .facts { position: relative; z-index: 2; margin-top: calc(-1 * var(--s5)); }
-.facts-grid { display: grid; gap: 1px; background: var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
-@media (min-width: 768px) { .facts-grid { grid-template-columns: 1.4fr 1fr 1.2fr 1fr; } }
-.fact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: var(--s3) var(--s4); background: var(--surface); min-height: 72px; font-weight: 600; }
+.facts-grid { display: grid; gap: 1px; background: color-mix(in srgb, var(--ink) 12%, var(--surface)); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+@media (min-width: 600px) { .facts-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1200px) { .facts-grid { grid-template-columns: 1.5fr 1fr 1.3fr 1fr; } }
+.fact { display: flex; flex-wrap: wrap; color: var(--ink); align-items: center; gap: var(--s2); padding: var(--s3) var(--s4); background: var(--surface); min-height: 72px; font-weight: 600; }
 .fact > .i { color: var(--gold-ink); }
 .fact .note { flex-basis: 100%; margin: 0; font-weight: 400; font-size: .85rem; }
 .fact a { color: var(--ink); }
