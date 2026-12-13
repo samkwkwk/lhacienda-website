@@ -1,10 +1,9 @@
-// 3D horse hero: a bay Arabian over a blurred photo of the farm.
+// 3D horse hero: the gold galloping horse over a blurred photo of the farm.
 // Drag sideways to turn him, tap him to see the farm sharp. The page scrolls normally.
 // Bundled to static/assets/horse3d.js with `npm run horse` (three.js is not loaded on other pages).
-// Model: CC0 "Rigged Horse" (Lyndon Daniels, rig ChadM), see assets/models/HORSE-LICENSE.md.
+// Model: Horse.glb from the three.js examples (MIT).
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -46,7 +45,7 @@ function start() {
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 1;
   pmrem.dispose();
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
@@ -58,7 +57,7 @@ function start() {
   });
   canvas.style.touchAction = 'pan-y';
 
-  // warm sun from the front-left, cool rim behind to cut the silhouette out of the photo
+  // warm key light and a cool rim to cut the gold silhouette out of the photo
   scene.add(new THREE.HemisphereLight(0xfff1dc, 0x3a2a1c, 0.7));
   const key = new THREE.DirectionalLight(0xffe0b0, 2.6);
   key.position.set(3, 5, 4);
@@ -86,146 +85,40 @@ function start() {
   ring.position.y = 0.01;
   scene.add(ring);
 
-  let horse, mixer, idle, trot, hit, tailMesh, neck, head;
-  // proud carriage: lift the neck, tuck the nose (applied on top of whatever clip plays)
-  const X = new THREE.Vector3(1, 0, 0), pq = new THREE.Quaternion(), dq = new THREE.Quaternion();
-  const lift = (b, ang) => { b.parent.getWorldQuaternion(pq); dq.setFromAxisAngle(X, ang); b.quaternion.premultiply(pq.clone().invert().multiply(dq).multiply(pq)); };
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  loader.load(canvas.dataset.model, (gltf) => {
+  // the gold galloping horse, scaled to 3 m nose to tail so the framing below fits
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xc9a55a, metalness: 1, roughness: 0.26, clearcoat: 0.7, clearcoatRoughness: 0.2 });
+  let horse, mixer, gallop, hit, fastT;
+  new GLTFLoader().load(canvas.dataset.model, (gltf) => {
     horse = gltf.scene;
-    horse.scale.set(0.93, 1, 0.97); // a touch finer and shorter-backed, closer to an Arabian
+    horse.traverse((o) => { if (o.isMesh) { o.material = gold; o.frustumCulled = false; } });
+    // the gallop poses live in morph targets, so measure those, not the rest pose
     horse.updateMatrixWorld(true);
-    const bone = (n) => horse.getObjectByName(n); // three strips the dots from bone names
+    const box = new THREE.Box3(), v = new THREE.Vector3();
     horse.traverse((o) => {
       if (!o.isMesh) return;
-      o.frustumCulled = false; // skinned bounds lag the pose
-      if (o.material.name === 'HorseSkin') coat(o.material);
+      for (const attr of [o.geometry.attributes.position, ...(o.geometry.morphAttributes.position || [])]) {
+        for (let i = 0; i < attr.count; i += 3) box.expandByPoint(v.fromBufferAttribute(attr, i).applyMatrix4(o.matrixWorld));
+      }
     });
-    // Arabian lines on a draft-horse body: finer lower legs and a smaller head (bone scale; the clips only rotate)
-    for (const n of ['Bone_L002', 'Bone_R002', 'Bone_L005', 'Bone_R005']) bone(n)?.scale.set(0.8, 1, 0.8);
-    for (const n of ['Bone_L001', 'Bone_R001', 'Bone_L004', 'Bone_R004']) bone(n)?.scale.set(0.9, 1, 0.9);
-    bone('Bone002')?.scale.setScalar(0.9);
-    neck = bone('Bone001'); head = bone('Bone002');
-    horse.updateMatrixWorld(true);
-    tailMesh = addHair(bone, horse);
-    scene.add(horse);
+    const dim = box.getSize(new THREE.Vector3()), k = 3 / Math.max(dim.x, dim.z);
+    const pivot = new THREE.Group();
+    horse.position.sub(box.getCenter(new THREE.Vector3())).add(new THREE.Vector3(0, dim.y / 2, 0));
+    pivot.add(horse);
+    pivot.scale.setScalar(k);
+    scene.add(pivot);
 
-    hit = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2.2, 3.1), new THREE.MeshBasicMaterial({ visible: false }));
-    hit.position.y = 1.1;
+    hit = new THREE.Mesh(new THREE.BoxGeometry(dim.x * k, dim.y * k, dim.z * k), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.position.y = (dim.y * k) / 2;
     scene.add(hit);
 
     mixer = new THREE.AnimationMixer(horse);
-    const clip = (n) => { const c = gltf.animations.find((a) => a.name === n); c.tracks = c.tracks.filter((t) => !t.name.endsWith('.scale')); return c; }; // keep our bone scales
-    idle = mixer.clipAction(clip('Idle'));
-    trot = mixer.clipAction(clip('Trot'));
-    idle.play();
-    controls.target.set(0, 1.4, 0);
+    gallop = mixer.clipAction(gltf.animations[0]);
+    gallop.timeScale = reduce ? 0.25 : 0.55;
+    gallop.play();
+    controls.target.set(0, (dim.y * k) * 0.55, 0);
     fit();
     body.classList.add('ready');
   }, undefined, fail);
-
-  // bay coat: deeper red-brown body, black points (lower legs), satin sheen
-  function coat(m) {
-    m.roughness = 0.5;
-    m.envMapIntensity = 0.8;
-    m.onBeforeCompile = (s) => {
-      s.vertexShader = s.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying float vRestY;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRestY = position.y;');
-      s.fragmentShader = s.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying float vRestY;')
-        .replace('#include <map_fragment>', `#include <map_fragment>
-          diffuseColor.rgb *= vec3(0.96, 0.8, 0.68);
-          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.028, 0.02, 0.016), smoothstep(0.6, 0.38, vRestY));`);
-    };
-  }
-
-  // mane, forelock and tail: alpha-tested ribbons parented to the bones, so they move with the neck and tail
-  function addHair(bone, horse) {
-    const tex = (() => {
-      const c = Object.assign(document.createElement('canvas'), { width: 64, height: 256 });
-      const g = c.getContext('2d');
-      for (let i = 0; i < 70; i++) {
-        const x = Math.random() * 64, len = 150 + Math.random() * 106;
-        const grd = g.createLinearGradient(0, 0, 0, len);
-        grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(0.8, 'rgba(255,255,255,.9)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
-        g.strokeStyle = grd; g.lineWidth = 1 + Math.random() * 2;
-        g.beginPath(); g.moveTo(x, 0); g.quadraticCurveTo(x + (Math.random() - 0.5) * 10, len / 2, x + (Math.random() - 0.5) * 16, len); g.stroke();
-      }
-      const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return t;
-    })();
-    const mat = new THREE.MeshStandardMaterial({ color: 0x120a06, roughness: 0.75, metalness: 0, alphaMap: tex, alphaTest: 0.35, side: THREE.DoubleSide });
-
-    // one strip = a ribbon along a list of world points, built in the bone's space
-    const strips = (owner, list) => {
-      // points are in the model's own (unscaled) space
-      const inv = horse.matrixWorld.clone().invert().multiply(owner.matrixWorld).invert();
-      const pos = [], uv = [], idx = [];
-      for (const { pts, w, side } of list) {
-        const base = pos.length / 3;
-        pts.forEach((p, i) => {
-          const t = i / (pts.length - 1), half = (w * (1 - t * 0.55)) / 2;
-          for (const s of [-1, 1]) {
-            const v = p.clone().add(side.clone().multiplyScalar(s * half)).applyMatrix4(inv);
-            pos.push(v.x, v.y, v.z); uv.push(s < 0 ? 0 : 1, t);
-          }
-          if (i) { const a = base + (i - 1) * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
-        });
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-      geo.setIndex(idx); geo.computeVertexNormals();
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.frustumCulled = false;
-      owner.add(mesh);
-      return mesh;
-    };
-    const V = (x, y, z) => new THREE.Vector3(x, y, z);
-    const crest = (z) => V(0, 1.9 + 0.21 * Math.min(1, Math.max(0, (z - 0.1) / 0.95)) ** 0.8, z); // measured top line of the neck
-    const rnd = (a, b) => a + Math.random() * (b - a);
-
-    // mane: falls to the horse's right, longer mid-neck
-    const neck = [], withers = [];
-    for (let z = 0.08; z <= 1.12; z += 0.018) {
-      for (let k = 0; k < 4; k++) {
-        const top = crest(z + rnd(-0.01, 0.01)).add(V(-rnd(0, 0.03), rnd(-0.01, 0.02), 0));
-        const L = 0.15 + 0.09 * Math.sin(Math.PI * Math.min(1, z / 1.1)) + rnd(-0.03, 0.03);
-        const out = rnd(0.07, 0.1), pts = [];
-        for (let i = 0; i <= 6; i++) {
-          const t = i / 6;
-          pts.push(top.clone().add(V(-(out * Math.pow(t, 0.6) + 0.015), -L * t, -0.04 * t + rnd(-0.01, 0.01) * t)));
-        }
-        (z < 0.22 ? withers : neck).push({ pts, w: rnd(0.06, 0.085), side: V(0, 0, 1) });
-      }
-    }
-    strips(bone('Bone'), withers);
-    strips(bone('Bone001'), neck);
-
-    // forelock over the forehead
-    const fore = [];
-    for (let k = 0; k < 7; k++) {
-      const top = V(rnd(-0.03, 0.03), 2.15, 1.17 + rnd(-0.02, 0.02)), pts = [];
-      for (let i = 0; i <= 5; i++) { const t = i / 5; pts.push(top.clone().add(V(rnd(-0.01, 0.01) * t, -0.2 * t, 0.09 * Math.sqrt(t)))); }
-      fore.push({ pts, w: 0.05, side: V(1, 0, 0) });
-    }
-    strips(bone('Bone002'), fore);
-
-    // tail: carried high off the croup, then falling, the Arabian way
-    const tail = [];
-    for (let k = 0; k < 60; k++) {
-      const a = rnd(0, Math.PI * 2), r = rnd(0, 0.045), spread = rnd(0.04, 0.16);
-      const root = V(Math.cos(a) * r, 1.66 + Math.sin(a) * r * 0.6, -1.45);
-      const drop = rnd(0.75, 1.0), reach = rnd(0.2, 0.32), pts = [];
-      for (let i = 0; i <= 10; i++) {
-        const t = i / 10;
-        pts.push(root.clone().add(V(Math.cos(a) * spread * t, 0.2 * Math.sin(Math.PI * Math.min(1, t * 1.8)) - drop * t * t, -reach * Math.sin(t * Math.PI * 0.6) - Math.abs(Math.sin(a)) * spread * 0.6 * t)));
-      }
-      const side = V(Math.cos(a + Math.PI / 2), 0, Math.sin(a + Math.PI / 2) * 0.5).normalize();
-      tail.push({ pts, w: rnd(0.05, 0.075), side });
-    }
-    return strips(bone('Bone004'), tail);
-  }
 
   function fit() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -235,7 +128,7 @@ function start() {
     camera.updateProjectionMatrix();
     // keep the whole horse (3.2 m long, 2.2 m tall) in frame on any screen shape
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
-    const dist = Math.max(2.6 / (2 * t), 3.7 / (2 * t * camera.aspect)) * (w < h ? 1.0 : 1.6);
+    const dist = Math.max(2.6 / (2 * t), 3.7 / (2 * t * camera.aspect)) * (w < h ? 0.85 : 1.25);
     const dir = camera.position.clone().sub(controls.target);
     dir.y = 0;
     if (dir.lengthSq() < 0.0001) dir.set(-1, 0, 0.6); // three-quarter view from the mane side, head towards the viewer
@@ -246,9 +139,9 @@ function start() {
   }
   new ResizeObserver(fit).observe(canvas);
 
-  // tap (not drag) on the horse: a few trot steps, a ripple, the farm comes into focus
+  // tap (not drag) on the horse: he speeds up, a ripple, the farm comes into focus
   const ray = new THREE.Raycaster();
-  let down = null, idleT, trotT;
+  let down = null, idleT;
   controls.addEventListener('start', () => { controls.autoRotate = false; clearTimeout(idleT); });
   controls.addEventListener('end', () => { idleT = setTimeout(() => { controls.autoRotate = !reduce; }, 4000); });
   canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
@@ -266,11 +159,10 @@ function start() {
   let rippleT = -1;
   function reveal() {
     rippleT = 0;
-    if (trot && !reduce) {
-      clearTimeout(trotT);
-      trot.reset().play();
-      idle.crossFadeTo(trot, 0.3, false);
-      trotT = setTimeout(() => { idle.reset().play(); trot.crossFadeTo(idle, 0.5, false); }, 2200);
+    if (gallop && !reduce) {
+      clearTimeout(fastT);
+      gallop.timeScale = 1.5;
+      fastT = setTimeout(() => { gallop.timeScale = 0.55; }, 2200);
     }
     setTimeout(() => openCard(), reduce ? 0 : 450);
   }
@@ -286,8 +178,7 @@ function start() {
     else if (fast > 240 && pr < MAX_PR) { pr = Math.min(MAX_PR, pr + 0.125); renderer.setPixelRatio(pr); fit(); slow = fast = 0; }
     if (slow + fast > 300) slow = fast = 0;
 
-    if (mixer) { mixer.update(dt); horse.updateMatrixWorld(true); lift(neck, -0.42); lift(head, 0.3); }
-    if (tailMesh && !reduce) tailMesh.rotation.y = Math.sin(clock.elapsedTime * 1.3) * 0.06;
+    mixer?.update(dt);
     controls.update();
     if (rippleT >= 0) {
       rippleT += dt;
