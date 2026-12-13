@@ -87,8 +87,7 @@ p { margin: 0 0 var(--s3); max-width: 70ch; }
 .nowrap { white-space: nowrap; unicode-bidi: isolate; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .i { flex: none; width: 20px; height: 20px; }
-[dir="rtl"] .flip, [dir="rtl"] .btn .i:last-child:not(:first-child) { transform: scaleX(-1); }
-[dir="rtl"] svg.i[class*="arrow"], [dir="rtl"] .link-arrow .i { transform: scaleX(-1); }
+[dir="rtl"] .flip, [dir="rtl"] .i-arrow { transform: scaleX(-1); }
 
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 .skip { position: fixed; inset-inline-start: var(--s3); top: -80px; z-index: 100; background: var(--navy); color: var(--white); padding: var(--s3) var(--s4); border-radius: var(--r); transition: top var(--fast); }
