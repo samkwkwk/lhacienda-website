@@ -1,1 +1,13 @@
-{"type":"module","private":true,"scripts":{"build":"node src/build.mjs","test":"node --test test/*.test.mjs"}}
+{
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "horse": "esbuild src/horse3d/main.js --bundle --minify --format=esm --target=es2020 --outfile=static/assets/horse3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "three": "^0.187.0"
+  }
+}

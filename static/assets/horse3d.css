@@ -1,0 +1,49 @@
+/* 3D horse prototype page */
+.h3d { position: relative; height: calc(100svh - var(--header-h) - 8px); min-height: 520px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(90% 70% at 50% 60%, #1E3A73 0%, var(--navy) 45%, var(--navy-deep) 100%); color: var(--white); }
+@media (max-width: 767px) { .h3d { height: calc(100svh - var(--header-h) - 72px); } }
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; }
+#stage:active { cursor: grabbing; }
+.h3d-top { position: relative; z-index: 2; padding-top: var(--s5); pointer-events: none; text-align: center; }
+.h3d-top h1 { color: var(--white); font-size: clamp(1.9rem, 1.4rem + 2.4vw, 3.2rem); margin-bottom: var(--s2); }
+.hint { margin: 0 auto; color: rgba(255, 255, 255, .82); max-width: 36ch; }
+.hint.nudge { animation: nudge 500ms var(--ease); }
+@keyframes nudge { 30% { transform: translateY(-4px); color: var(--gold-soft); } }
+.h3d-loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s3); color: var(--gold-soft); font-weight: 600; transition: opacity 300ms; }
+.h3d-loading .spin { color: var(--gold); }
+.ready .h3d-loading { opacity: 0; pointer-events: none; }
+.h3d-tap { white-space: nowrap; position: absolute; z-index: 2; left: 50%; bottom: var(--s5); transform: translateX(-50%); }
+.h3d-tap:hover { transform: translateX(-50%) translateY(-1px); }
+.h3d-tap:active { transform: translateX(-50%) translateY(1px) scale(.98); }
+
+/* the farm, blurred, behind the reveal card */
+.h3d-photo { position: absolute; inset: -40px; z-index: 3; background: center / cover no-repeat; filter: blur(16px) saturate(1.1) brightness(.75); transform: scale(1.06);
+  opacity: 0; pointer-events: none; transition: opacity 700ms var(--ease), filter 600ms var(--ease), transform 900ms var(--ease); }
+.revealed .h3d-photo { opacity: 1; transform: scale(1); }
+.sharp .h3d-photo { filter: none; }
+.revealed .h3d-tap, .revealed .h3d-top { opacity: 0; pointer-events: none; }
+.h3d-reveal { position: absolute; inset: 0; z-index: 4; display: grid; place-items: end center; padding: var(--s4) var(--s3); }
+@media (min-width: 768px) { .h3d-reveal { place-items: center; } }
+.h3d-reveal[hidden] { display: none; }
+.h3d-card { width: min(100%, 560px); padding: var(--s5) var(--s4) var(--s4); border-radius: var(--r); color: var(--white);
+  background: rgba(8, 20, 48, .62); border: 1px solid rgba(227, 199, 132, .35); backdrop-filter: blur(10px) saturate(1.2); -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .6); animation: rise 600ms var(--ease) both; transition: opacity 300ms; }
+.sharp .h3d-card { opacity: .35; }
+.sharp .h3d-card:hover, .sharp .h3d-card:focus-within { opacity: 1; }
+.h3d-card h2 { color: var(--white); font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.3rem); outline: none; }
+.h3d-card p { color: rgba(255, 255, 255, .88); }
+.h3d-card .addr { margin-top: 0; }
+.h3d-card .addr .i { color: var(--gold-soft); }
+.h3d-card .badge.is-open { color: #8BE0AE; } .h3d-card .badge.is-closed { color: #F5A3A3; }
+.h3d-card .btn-row { margin-top: var(--s3); }
+.h3d-row2 { gap: var(--s2); }
+.btn-quiet-dark { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, .3); min-height: 44px; padding: 0 var(--s3); font-size: .95rem; }
+.btn-quiet-dark:hover { border-color: var(--gold-soft); }
+.btn-quiet-dark[aria-pressed="true"] { background: rgba(227, 199, 132, .18); border-color: var(--gold-soft); }
+@media (max-width: 599px) { .h3d-row2 > .btn { flex: 1 1 auto; } }
+.h3d-nogl { display: none; }
+.no-gl .h3d-nogl { display: block; color: var(--gold-soft) !important; font-weight: 600; }
+.no-gl .h3d-loading, .no-gl #stage, .no-gl #back { display: none; }
+[dir="rtl"] .flip-back { transform: none; } .flip-back { transform: scaleX(-1); }
+[data-page="horse3d"] .float-contact { display: none; }
+[data-page="horse3d"] .site-footer { display: none; }

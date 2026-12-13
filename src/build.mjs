@@ -10,9 +10,9 @@ const OUT = new URL('dist/', root);
 const BASE = site.basePath.replace(/\/$/, '');
 const SITE = site.siteUrl.replace(/\/$/, '');
 
-const PAGES = ['home', 'horses', 'activities', 'events', 'gallery', 'contact', 'privacy'];
+const PAGES = ['home', 'horses', 'activities', 'events', 'gallery', 'contact', 'privacy', 'horse3d'];
 const NAV = ['home', 'horses', 'activities', 'events', 'gallery', 'contact'];
-const SLUG = { home: '', horses: 'chevaux', activities: 'activites', events: 'evenements', gallery: 'galerie', contact: 'contact', privacy: 'confidentialite' };
+const SLUG = { home: '', horses: 'chevaux', activities: 'activites', events: 'evenements', gallery: 'galerie', contact: 'contact', privacy: 'confidentialite', horse3d: 'cheval-3d' };
 const DAY_ORDER = ['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri'];
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -302,6 +302,29 @@ ${sec(ctx, 'tarifs', L.price.title, `<div class="wrap narrow">${priceTable(lang)
 ${sec(ctx, 'faq', P.faqTitle, `<div class="wrap narrow"><h2>${esc(P.faqTitle)}</h2>${faq(P.faq)}</div>`, 'tint')}`;
   },
 
+  horse3d(ctx) {
+    const { L, P, lang } = ctx;
+    const ph = site.photos.rest;
+    return `<section class="h3d">
+  <canvas id="stage" data-model="${BASE}/assets/models/horse.glb" aria-label="${esc(P.h1)}"></canvas>
+  <div class="h3d-top wrap"><h1>${esc(P.h1)}</h1><p class="hint">${esc(P.hint)}</p></div>
+  <div class="h3d-loading" aria-live="polite">${icon('horseshoe', 'spin')}<span>${esc(P.loading)}</span></div>
+  <button type="button" class="btn btn-gold h3d-tap" id="tap-horse">${icon('horseshoe')}<span>${esc(P.tap)}</span></button>
+  <div class="h3d-photo" style="background-image:url('${BASE}/photos/${esc(ph.src)}')" role="img" aria-label="${esc(P.alt)}"></div>
+  <div class="h3d-reveal" id="reveal" hidden>
+    <div class="h3d-card">
+      <p class="h3d-nogl">${esc(P.noGl)}</p>
+      <h2 tabindex="-1">${esc(P.revealTitle)}</h2>
+      <p>${esc(P.revealText)}</p>
+      <p class="addr">${icon('map-pin')}<span>${esc(L.placeFull)}</span></p>
+      ${badge(L)}
+      <div class="btn-row">${btn(dirLink, L.ui.directions, { kind: 'gold', ic: 'navigation', ext: true })}${btn(waLink(L.pages.home.whatsappHello), L.ui.whatsapp, { kind: 'ghost', ic: 'message', ext: true })}</div>
+      <div class="btn-row h3d-row2"><button type="button" class="btn btn-quiet-dark" id="sharp" aria-pressed="false">${esc(P.sharp)}</button><button type="button" class="btn btn-quiet-dark" id="back">${icon('arrow', 'flip-back')}<span>${esc(P.back)}</span></button><a class="btn btn-quiet-dark" href="${path(lang, 'home')}">${esc(P.site)}</a></div>
+    </div>
+  </div>
+</section>`;
+  },
+
   privacy(ctx) {
     const { P } = ctx;
     return `<header class="page-head"><div class="wrap"><h1>${esc(P.h1)}</h1></div>${wave('wave-bottom')}</header>
@@ -376,6 +399,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="stylesheet" href="${BASE}/assets/print.css?v=${BUILD}" media="print">
 ${page === 'home' || page === 'contact' ? `<script type="application/ld+json">${jsonLd(lang)}</script>` : ''}
 <script type="module" src="${BASE}/assets/app.js?v=${BUILD}"></script>
+${page === 'horse3d' ? `<link rel="stylesheet" href="${BASE}/assets/horse3d.css?v=${BUILD}"><link rel="modulepreload" href="${BASE}/assets/horse3d.js?v=${BUILD}"><link rel="preload" href="${BASE}/assets/models/horse.glb" as="fetch" crossorigin><script type="module" src="${BASE}/assets/horse3d.js?v=${BUILD}"></script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">${esc(L.ui.skip)}</a>
